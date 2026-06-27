@@ -1,0 +1,16 @@
+# build / dağıtım artıkları
+adel-dijital-site.zip
+
+# eski Vite/React scaffold kalıntısı (yeni site tek dosyalık statik HTML)
+package.json
+package-lock.json
+node_modules/
+
+# iç notlar
+CONTENT_BRIEF.md
+
+# geçici / önizleme dosyaları
+_*.png
+*.output
+.DS_Store
+Thumbs.db

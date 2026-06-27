@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADEL DİJİTAL — Yapay Zeka İş Çözümleri & Dijital Dönüşüm</title>
+<meta name="description" content="ADEL DİJİTAL ile AI destekli iş çözümleri. Lead generation, müşteri hizmetleri, operasyonel süreç ve finans otomasyonu. Ortalama %45 ROI artışı, %60 maliyet tasarrufu.">
+<meta name="theme-color" content="#0B0F12">
+<link rel="icon" href="assets/logo-mark.png">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADEL DİJİTAL — Yapay Zeka İş Çözümleri">
+<meta property="og:description" content="İşletmeniz için AI destekli dijital dönüşüm. Maliyetleri düşürün, verimliliği artırın.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      bg:'#0B0F12', surface:'#11171C', card:'#131B21', border:'#223036',
+      primary:'#10B981', secondary:'#2DD4BF', accent:'#34D399',
+      sky:'#5EEAD4', muted:'#8FA8A3', ink:'#ECF6F1'
+    },
+    fontFamily: { head:['Poppins','sans-serif'], body:['Inter','sans-serif'] },
+    fontWeight: { '400':'400','500':'500','600':'600','700':'700','800':'800' },
+    borderRadius: { '2xl':'1rem', '3xl':'1.5rem' }
+  }}}
+</script>
+<style>
+  :root{
+    --bg:#0B0F12; --surface:#11171C; --card:#131B21; --border:#223036;
+    --primary:#10B981; --secondary:#2DD4BF; --accent:#34D399; --sky:#5EEAD4;
+    --ink:#ECF6F1; --muted:#8FA8A3;
+    --grad:linear-gradient(135deg,#10B981,#2DD4BF);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);overflow-x:hidden}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* gradient mesh accents */
+  .mesh{
+    background:
+      radial-gradient(55% 50% at 18% 8%, rgba(16,185,129,.30), transparent 60%),
+      radial-gradient(45% 40% at 88% 14%, rgba(45,212,191,.20), transparent 60%),
+      radial-gradient(60% 55% at 50% 100%, rgba(20,140,120,.28), transparent 60%);
+  }
+  .hero-scrim{
+    background:linear-gradient(90deg, rgba(11,15,18,.96) 0%, rgba(11,15,18,.82) 38%, rgba(11,15,18,.45) 70%, rgba(11,15,18,.65) 100%),
+               linear-gradient(0deg, rgba(11,15,18,.95) 0%, transparent 45%);
+  }
+  .text-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glow-accent{box-shadow:0 0 0 1px rgba(52,211,153,.0),0 18px 50px -18px rgba(16,185,129,.50)}
+  .ring-soft{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px rgba(16,185,129,.45)}
+  .card-grad-top{position:relative}
+  .card-grad-top::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;border-radius:1rem 1rem 0 0;
+    background:linear-gradient(90deg,var(--primary),var(--accent));opacity:.7}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* slow drifting glow behind hero text */
+  @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(24px,-18px)}100%{transform:translate(0,0)}}
+  .drift{animation:drift 14s ease-in-out infinite}
+
+  /* nav */
+  .nav-scrolled{background:rgba(11,15,18,.80);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+
+  /* marquee for sectors */
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee{display:flex;gap:1rem;width:max-content;animation:scrollx 28s linear infinite}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="font-body text-ink antialiased">
+
+<!-- ░░ HEADER ░░ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-[68px]">
+    <a href="#top" class="flex items-center gap-2.5 shrink-0">
+      <img src="assets/logo-mark.png" alt="ADEL DİJİTAL logosu — anka kuşu" class="h-12 w-auto">
+      <span class="font-head font-700 tracking-wide text-[15px] hidden sm:block">ADEL <span class="text-sky">DİJİTAL</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[14.5px] text-muted font-500">
+      <a href="#cozumler" class="hover:text-ink transition-colors">AI Çözümleri</a>
+      <a href="#nasil" class="hover:text-ink transition-colors">Nasıl Çalışır</a>
+      <a href="#sonuclar" class="hover:text-ink transition-colors">Sonuçlar</a>
+      <a href="#referanslar" class="hover:text-ink transition-colors">Referanslar</a>
+      <a href="#iletisim" class="hover:text-ink transition-colors">İletişim</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#iletisim" class="hidden sm:inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[14px] font-600 text-white"
+         style="background:var(--grad)">Ücretsiz Analiz</a>
+      <button id="menuBtn" aria-label="Menüyü aç" class="lg:hidden p-2 -mr-2 text-ink">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- mobile drawer -->
+  <div id="drawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div id="drawerBg" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <nav class="absolute right-0 top-0 h-full w-[78%] max-w-xs bg-surface border-l border-border p-7 flex flex-col gap-1 translate-x-full transition-transform duration-300" id="drawerPanel">
+      <div class="flex items-center justify-between mb-6">
+        <img src="assets/logo-mark.png" alt="ADEL DİJİTAL" class="h-11 w-auto">
+        <button id="closeBtn" aria-label="Menüyü kapat" class="p-2 text-muted"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <a href="#cozumler" class="drawer-link py-3 border-b border-border/60 text-[16px]">AI Çözümleri</a>
+      <a href="#nasil" class="drawer-link py-3 border-b border-border/60 text-[16px]">Nasıl Çalışır</a>
+      <a href="#sonuclar" class="drawer-link py-3 border-b border-border/60 text-[16px]">Sonuçlar</a>
+      <a href="#referanslar" class="drawer-link py-3 border-b border-border/60 text-[16px]">Referanslar</a>
+      <a href="#iletisim" class="drawer-link py-3 border-b border-border/60 text-[16px]">İletişim</a>
+      <a href="#iletisim" class="drawer-link mt-5 text-center rounded-xl px-5 py-3 font-600 text-white" style="background:var(--grad)">Ücretsiz Analiz Al</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ░░ HERO ░░ -->
+<section class="relative min-h-[100svh] flex items-center overflow-hidden">
+  <!-- background video -->
+  <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 hero-scrim"></div>
+  <div class="absolute inset-0 mesh opacity-70 mix-blend-screen pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-28 pb-20">
+    <div class="max-w-2xl">
+      <span class="reveal inline-flex items-center gap-2 rounded-full border border-border bg-white/5 px-4 py-1.5 text-[12.5px] font-600 tracking-wide text-sky backdrop-blur">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> YAPAY ZEKA İŞ ÇÖZÜMLERİ
+      </span>
+      <h1 class="reveal font-head font-800 mt-6 leading-[1.04] tracking-tight" style="font-size:clamp(2.4rem,6vw,4.6rem)">
+        İşinizi <span class="text-grad">Yapay Zeka</span> ile<br>geleceğe taşıyın
+      </h1>
+      <p class="reveal mt-6 text-[17px] sm:text-[19px] text-muted leading-relaxed max-w-xl">
+        Eğitim, sağlık, e-ticaret ve kurumsal firmalar için AI destekli otomasyon.
+        Maliyetlerinizi düşürün, verimliliği artırın — ortalama <span class="text-ink font-600">3 ayda geri ödeme</span>.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap items-center gap-4">
+        <a href="#iletisim" class="group inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-600 text-white glow-accent transition-transform duration-200 hover:-translate-y-0.5" style="background:var(--grad)">
+          Ücretsiz Danışmanlık Al
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#cozumler" class="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-600 text-ink border border-border bg-white/5 backdrop-blur hover:bg-white/10 transition-colors">
+          Çözümleri Keşfet
+        </a>
+      </div>
+      <!-- mini trust row -->
+      <div class="reveal mt-12 flex flex-wrap gap-x-8 gap-y-4">
+        <div><div class="font-head font-700 text-2xl text-ink">%45</div><div class="text-[13px] text-muted">Ortalama ROI artışı</div></div>
+        <div class="w-px bg-border hidden sm:block"></div>
+        <div><div class="font-head font-700 text-2xl text-ink">50+</div><div class="text-[13px] text-muted">Başarılı proje</div></div>
+        <div class="w-px bg-border hidden sm:block"></div>
+        <div><div class="font-head font-700 text-2xl text-ink">%95</div><div class="text-[13px] text-muted">Müşteri memnuniyeti</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-muted/70 hidden sm:block">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="animate-bounce"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ░░ LOGOS / SECTORS STRIP ░░ -->
+<section class="border-y border-border bg-surface/60 py-7 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <p class="text-center text-[12.5px] uppercase tracking-[.18em] text-muted mb-5">Hizmet verdiğimiz sektörler</p>
+  </div>
+  <div class="relative">
+    <div class="marquee text-muted/90 font-head font-600 text-[15px]">
+      <span class="px-6">Eğitim Kurumları</span><span class="text-accent">•</span>
+      <span class="px-6">Sağlık Kuruluşları</span><span class="text-accent">•</span>
+      <span class="px-6">Kurumsal Firmalar</span><span class="text-accent">•</span>
+      <span class="px-6">E-Ticaret</span><span class="text-accent">•</span>
+      <span class="px-6">Hizmet Sektörü</span><span class="text-accent">•</span>
+      <span class="px-6">Eğitim Kurumları</span><span class="text-accent">•</span>
+      <span class="px-6">Sağlık Kuruluşları</span><span class="text-accent">•</span>
+      <span class="px-6">Kurumsal Firmalar</span><span class="text-accent">•</span>
+      <span class="px-6">E-Ticaret</span><span class="text-accent">•</span>
+      <span class="px-6">Hizmet Sektörü</span><span class="text-accent">•</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SOLUTIONS ░░ -->
+<section id="cozumler" class="relative py-20 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-[13px] font-700 tracking-[.15em] text-accent uppercase">AI Çözümleri</span>
+      <h2 class="font-head font-800 mt-3 leading-tight tracking-tight" style="font-size:clamp(1.9rem,4vw,3rem)">
+        İşinizin her alanına özel yapay zeka
+      </h2>
+      <p class="mt-4 text-[17px] text-muted leading-relaxed">
+        Pazarlamadan finansa, müşteri hizmetlerinden operasyona — 5 ana çözüm ailesiyle
+        süreçlerinizi uçtan uca otomatikleştiriyoruz.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <!-- card 1 (wide) -->
+      <article class="reveal card-grad-top lg:col-span-2 group rounded-2xl border border-border bg-card p-7 ring-soft hover:-translate-y-1 transition-transform duration-200">
+        <div class="flex items-start gap-5">
+          <div class="shrink-0 grid place-items-center w-12 h-12 rounded-xl text-accent" style="background:rgba(52,211,153,.14)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-head font-700 text-xl">Lead Generation & Pazarlama AI</h3>
+            <p class="mt-2 text-muted text-[15px] leading-relaxed">Otomatik müşteri kazanımı, sosyal medya otomasyonu, e-posta kampanya optimizasyonu ve akıllı segmentasyon.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-[13px]">
+              <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%40–60 lead artışı</span>
+              <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%30 pazarlama maliyeti ↓</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- card 2 -->
+      <article class="reveal card-grad-top group rounded-2xl border border-border bg-card p-7 ring-soft hover:-translate-y-1 transition-transform duration-200">
+        <div class="grid place-items-center w-12 h-12 rounded-xl text-sky" style="background:rgba(45,212,191,.14)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="font-head font-700 text-xl mt-5">Müşteri Hizmetleri AI</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">7/24 chatbot desteği, otomatik CRM yönetimi ve memnuniyet analizi.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[13px]">
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%50 maliyet ↓</span>
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%80 yanıt hızı ↑</span>
+        </div>
+      </article>
+
+      <!-- card 3 -->
+      <article class="reveal card-grad-top group rounded-2xl border border-border bg-card p-7 ring-soft hover:-translate-y-1 transition-transform duration-200">
+        <div class="grid place-items-center w-12 h-12 rounded-xl text-sky" style="background:rgba(16,185,129,.16)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </div>
+        <h3 class="font-head font-700 text-xl mt-5">Operasyonel Süreç AI</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">İş akışı optimizasyonu, stok & envanter yönetimi, personel planlama ve kalite kontrol.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[13px]">
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%25–35 operasyon maliyeti ↓</span>
+        </div>
+      </article>
+
+      <!-- card 4 -->
+      <article class="reveal card-grad-top group rounded-2xl border border-border bg-card p-7 ring-soft hover:-translate-y-1 transition-transform duration-200">
+        <div class="grid place-items-center w-12 h-12 rounded-xl text-accent" style="background:rgba(52,211,153,.14)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg>
+        </div>
+        <h3 class="font-head font-700 text-xl mt-5">Satış & Servis AI</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">Akıllı ürün önerileri, dinamik fiyatlandırma ve satış tahminleme.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[13px]">
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%30–50 satış ↑</span>
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%20 sadakat ↑</span>
+        </div>
+      </article>
+
+      <!-- card 5 (wide) -->
+      <article class="reveal card-grad-top lg:col-span-1 group rounded-2xl border border-border bg-card p-7 ring-soft hover:-translate-y-1 transition-transform duration-200">
+        <div class="grid place-items-center w-12 h-12 rounded-xl text-sky" style="background:rgba(45,212,191,.14)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="font-head font-700 text-xl mt-5">Finans & Muhasebe AI</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">Fatura otomasyonu, gider analizi, nakit akışı tahmini ve mali raporlama.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[13px]">
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%60 işlem süresi ↓</span>
+          <span class="rounded-lg bg-white/5 border border-border px-3 py-1 text-sky font-600">%95 doğruluk</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- tech chips -->
+    <div class="reveal mt-12 flex flex-wrap items-center gap-3">
+      <span class="text-[13px] text-muted mr-2">Kullandığımız teknolojiler:</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">Machine Learning</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">NLP</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">Computer Vision</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">Predictive Analytics</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">RPA</span>
+      <span class="rounded-full border border-border bg-white/5 px-4 py-1.5 text-[13px] font-500">Deep Learning</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ HOW IT WORKS ░░ -->
+<section id="nasil" class="relative py-20 md:py-32 bg-surface/50 border-y border-border">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-[13px] font-700 tracking-[.15em] text-accent uppercase">Nasıl Çalışır</span>
+      <h2 class="font-head font-800 mt-3 leading-tight tracking-tight" style="font-size:clamp(1.9rem,4vw,3rem)">3 adımda dijital dönüşüm</h2>
+      <p class="mt-4 text-[17px] text-muted leading-relaxed">Süreci sizin için baştan sona yönetiyoruz — analizden canlıya alıma kadar.</p>
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <div class="reveal relative rounded-2xl border border-border bg-card p-8">
+        <div class="font-head font-800 text-5xl text-grad opacity-90">01</div>
+        <h3 class="font-head font-700 text-xl mt-4">Ücretsiz Analiz</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">İşinizi ve süreçlerinizi inceler, AI'ın en yüksek getiriyi sağlayacağı alanları belirleriz.</p>
+      </div>
+      <div class="reveal relative rounded-2xl border border-border bg-card p-8">
+        <div class="font-head font-800 text-5xl text-grad opacity-90">02</div>
+        <h3 class="font-head font-700 text-xl mt-4">Özel Çözüm Tasarımı</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">Sektörünüze özel AI sistemlerini kurar, mevcut araçlarınıza entegre ederiz.</p>
+      </div>
+      <div class="reveal relative rounded-2xl border border-border bg-card p-8">
+        <div class="font-head font-800 text-5xl text-grad opacity-90">03</div>
+        <h3 class="font-head font-700 text-xl mt-4">Canlıya Alım & Destek</h3>
+        <p class="mt-2 text-muted text-[15px] leading-relaxed">Sistemi devreye alır, ekibinizi eğitir ve 7/24 sürekli destekle yanınızda oluruz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ RESULTS / COUNTERS ░░ -->
+<section id="sonuclar" class="relative py-20 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 mesh opacity-50 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal mb-14">
+      <span class="text-[13px] font-700 tracking-[.15em] text-accent uppercase">Sonuçlar</span>
+      <h2 class="font-head font-800 mt-3 leading-tight tracking-tight" style="font-size:clamp(1.9rem,4vw,3rem)">Rakamlarla ADEL DİJİTAL</h2>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal rounded-2xl border border-border bg-card p-7 text-center">
+        <div class="font-head font-800 text-4xl sm:text-5xl text-grad"><span class="counter" data-to="45" data-suffix="%">0</span></div>
+        <div class="mt-2 text-[14px] text-muted">Ortalama ROI artışı</div>
+      </div>
+      <div class="reveal rounded-2xl border border-border bg-card p-7 text-center">
+        <div class="font-head font-800 text-4xl sm:text-5xl text-grad"><span class="counter" data-to="60" data-suffix="%">0</span></div>
+        <div class="mt-2 text-[14px] text-muted">Maliyet tasarrufu</div>
+      </div>
+      <div class="reveal rounded-2xl border border-border bg-card p-7 text-center">
+        <div class="font-head font-800 text-4xl sm:text-5xl text-grad"><span class="counter" data-to="50" data-suffix="+">0</span></div>
+        <div class="mt-2 text-[14px] text-muted">Başarılı proje</div>
+      </div>
+      <div class="reveal rounded-2xl border border-border bg-card p-7 text-center">
+        <div class="font-head font-800 text-4xl sm:text-5xl text-grad"><span class="counter" data-to="95" data-suffix="%">0</span></div>
+        <div class="mt-2 text-[14px] text-muted">Müşteri memnuniyeti</div>
+      </div>
+    </div>
+    <div class="reveal mt-5 grid sm:grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-border bg-card/60 p-6 flex items-center gap-4">
+        <div class="text-accent shrink-0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><div class="font-head font-700 text-lg">3 Ay</div><div class="text-[13.5px] text-muted">Ortalama geri ödeme süresi</div></div>
+      </div>
+      <div class="rounded-2xl border border-border bg-card/60 p-6 flex items-center gap-4">
+        <div class="text-sky shrink-0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
+        <div><div class="font-head font-700 text-lg">7/24</div><div class="text-[13.5px] text-muted">Güvenli sistem erişimi</div></div>
+      </div>
+      <div class="rounded-2xl border border-border bg-card/60 p-6 flex items-center gap-4">
+        <div class="text-sky shrink-0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><div class="font-head font-700 text-lg">15+</div><div class="text-[13.5px] text-muted">Sertifikalı AI uzmanı</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ TESTIMONIALS ░░ -->
+<section id="referanslar" class="relative py-20 md:py-32 bg-surface/50 border-y border-border">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal mb-14">
+      <span class="text-[13px] font-700 tracking-[.15em] text-accent uppercase">Başarı Hikayeleri</span>
+      <h2 class="font-head font-800 mt-3 leading-tight tracking-tight" style="font-size:clamp(1.9rem,4vw,3rem)">Müşterilerimiz ne diyor?</h2>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      <figure class="reveal rounded-2xl border border-border bg-card p-7 flex flex-col">
+        <div class="text-accent mb-4"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" opacity=".9"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2z"/></svg></div>
+        <blockquote class="text-[15.5px] leading-relaxed text-ink/95 flex-1">"ADEL DİJİTAL'ın öğrenci takip sistemi ile veli memnuniyetimiz %85 arttı."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <div class="grid place-items-center w-10 h-10 rounded-full font-head font-700 text-white" style="background:var(--grad)">AÖ</div>
+          <div><div class="font-600 text-[14.5px]">Ahmet Özdemir</div><div class="text-[13px] text-muted">Müdür · Gelişim Koleji</div></div>
+        </figcaption>
+      </figure>
+      <figure class="reveal rounded-2xl border border-border bg-card p-7 flex flex-col">
+        <div class="text-accent mb-4"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" opacity=".9"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2z"/></svg></div>
+        <blockquote class="text-[15.5px] leading-relaxed text-ink/95 flex-1">"Randevu sistemi ile hasta bekleme süremiz %60 azaldı, doktor verimliliği belirgin arttı."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <div class="grid place-items-center w-10 h-10 rounded-full font-head font-700 text-white" style="background:var(--grad)">AY</div>
+          <div><div class="font-600 text-[14.5px]">Dr. Ali Yılmaz</div><div class="text-[13px] text-muted">İdari Müdür · Anadolu Hastanesi</div></div>
+        </figcaption>
+      </figure>
+      <figure class="reveal rounded-2xl border border-border bg-card p-7 flex flex-col">
+        <div class="text-accent mb-4"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" opacity=".9"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2z"/></svg></div>
+        <blockquote class="text-[15.5px] leading-relaxed text-ink/95 flex-1">"Ürün önerisi ve dinamik fiyatlandırma sistemiyle satışlarımız %65 arttı."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <div class="grid place-items-center w-10 h-10 rounded-full font-head font-700 text-white" style="background:var(--grad)">AY</div>
+          <div><div class="font-600 text-[14.5px]">Ayşe Yılmaz</div><div class="text-[13px] text-muted">CEO · TrendShop</div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CONTACT ░░ -->
+<section id="iletisim" class="relative py-20 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 mesh opacity-60 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal">
+      <span class="text-[13px] font-700 tracking-[.15em] text-accent uppercase">İletişim</span>
+      <h2 class="font-head font-800 mt-3 leading-tight tracking-tight" style="font-size:clamp(1.9rem,4vw,3rem)">Geleceği birlikte inşa edelim</h2>
+      <p class="mt-4 text-[17px] text-muted leading-relaxed max-w-md">
+        30 dakikalık ücretsiz iş analizi ile başlayın. İşinize en uygun AI çözümünü birlikte belirleyelim.
+      </p>
+      <div class="mt-9 space-y-4">
+        <a href="tel:+903466060589" class="flex items-center gap-4 group">
+          <div class="grid place-items-center w-11 h-11 rounded-xl text-accent border border-border bg-white/5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.94.7 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.23-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.85.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="text-[13px] text-muted">Telefon</div><div class="font-600 group-hover:text-sky transition-colors">0346 606 05 89</div></div>
+        </a>
+        <a href="tel:+905060988858" class="flex items-center gap-4 group">
+          <div class="grid place-items-center w-11 h-11 rounded-xl text-accent border border-border bg-white/5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.94.7 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.23-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.85.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="text-[13px] text-muted">Cep / GSM</div><div class="font-600 group-hover:text-sky transition-colors">0506 098 88 58</div></div>
+        </a>
+        <a href="mailto:info@adeldijital.net" class="flex items-center gap-4 group">
+          <div class="grid place-items-center w-11 h-11 rounded-xl text-sky border border-border bg-white/5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div>
+          <div><div class="text-[13px] text-muted">E-posta</div><div class="font-600 group-hover:text-sky transition-colors">info@adeldijital.net</div></div>
+        </a>
+        <div class="flex items-center gap-4">
+          <div class="grid place-items-center w-11 h-11 rounded-xl text-sky border border-border bg-white/5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="text-[13px] text-muted">Adres</div><div class="font-600">Çiçekli Caddesi, Şafak Apt. No:24/4, Sivas</div></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="grid place-items-center w-11 h-11 rounded-xl text-sky border border-border bg-white/5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="text-[13px] text-muted">Çalışma saatleri</div><div class="font-600">Pazartesi – Cuma, 09:00 – 18:00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <form id="leadForm" class="reveal rounded-3xl border border-border bg-card p-7 sm:p-9 ring-soft" onsubmit="return submitForm(event)">
+      <h3 class="font-head font-700 text-xl">Ücretsiz analiz talep edin</h3>
+      <p class="text-[14px] text-muted mt-1 mb-6">Formu doldurun, 24 saat içinde size dönelim.</p>
+
+      <!-- Web3Forms ayarları: access_key'i kendi anahtarınızla değiştirin (web3forms.com) -->
+      <input type="hidden" name="access_key" value="0ca281ba-f28f-4cb1-b30a-c81e8a13920f">
+      <input type="hidden" name="subject" value="Yeni Ücretsiz Analiz Talebi — adeldijital.net">
+      <input type="hidden" name="from_name" value="ADEL DİJİTAL Web Sitesi">
+      <!-- bot tuzağı (görünmez) -->
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="ad" class="block text-[13px] text-muted mb-1.5">Ad Soyad</label>
+          <input id="ad" name="Ad Soyad" type="text" required placeholder="Adınız" class="w-full rounded-xl bg-bg/60 border border-border px-4 py-3 text-[15px] placeholder:text-muted/50 focus:border-accent focus:outline-none transition-colors">
+        </div>
+        <div>
+          <label for="tel" class="block text-[13px] text-muted mb-1.5">Telefon</label>
+          <input id="tel" name="Telefon" type="tel" required placeholder="05xx xxx xx xx" class="w-full rounded-xl bg-bg/60 border border-border px-4 py-3 text-[15px] placeholder:text-muted/50 focus:border-accent focus:outline-none transition-colors">
+        </div>
+      </div>
+      <div class="mt-4">
+        <label for="email" class="block text-[13px] text-muted mb-1.5">E-posta</label>
+        <input id="email" name="E-posta" type="email" required placeholder="ornek@firma.com" class="w-full rounded-xl bg-bg/60 border border-border px-4 py-3 text-[15px] placeholder:text-muted/50 focus:border-accent focus:outline-none transition-colors">
+      </div>
+      <div class="mt-4">
+        <label for="sektor" class="block text-[13px] text-muted mb-1.5">Sektör</label>
+        <select id="sektor" name="Sektör" class="w-full rounded-xl bg-bg/60 border border-border px-4 py-3 text-[15px] focus:border-accent focus:outline-none transition-colors">
+          <option>Eğitim</option><option>Sağlık</option><option>E-Ticaret</option><option>Kurumsal</option><option>Hizmet Sektörü</option><option>Diğer</option>
+        </select>
+      </div>
+      <div class="mt-4">
+        <label for="mesaj" class="block text-[13px] text-muted mb-1.5">Mesajınız</label>
+        <textarea id="mesaj" name="Mesaj" rows="3" placeholder="Hangi süreçlerinizde AI desteği istiyorsunuz?" class="w-full rounded-xl bg-bg/60 border border-border px-4 py-3 text-[15px] placeholder:text-muted/50 focus:border-accent focus:outline-none transition-colors"></textarea>
+      </div>
+      <button id="leadSubmit" type="submit" class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-600 text-white glow-accent hover:-translate-y-0.5 transition-transform disabled:opacity-60 disabled:translate-y-0" style="background:var(--grad)">
+        Ücretsiz Analizimi Gönder
+      </button>
+      <p id="formMsg" class="text-[13.5px] mt-3 hidden"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="border-t border-border bg-surface/70">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="assets/logo-mark.png" alt="ADEL DİJİTAL logosu" class="h-16 w-auto">
+        <span class="font-head font-700 tracking-wide">ADEL <span class="text-sky">DİJİTAL</span></span>
+      </div>
+      <p class="mt-4 text-[14.5px] text-muted leading-relaxed max-w-sm">
+        Dijital dünyanın değişen dinamiklerine uyum sağlamakla kalmıyor, bu dönüşümü AI ile biz yönlendiriyoruz.
+      </p>
+    </div>
+    <div>
+      <div class="font-head font-600 text-[14px] mb-4">Çözümler</div>
+      <ul class="space-y-2.5 text-[14px] text-muted">
+        <li><a href="#cozumler" class="hover:text-ink transition-colors">Lead Generation AI</a></li>
+        <li><a href="#cozumler" class="hover:text-ink transition-colors">Müşteri Hizmetleri AI</a></li>
+        <li><a href="#cozumler" class="hover:text-ink transition-colors">Operasyonel Süreç AI</a></li>
+        <li><a href="#cozumler" class="hover:text-ink transition-colors">Finans & Muhasebe AI</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-head font-600 text-[14px] mb-4">İletişim</div>
+      <ul class="space-y-2.5 text-[14px] text-muted">
+        <li><a href="tel:+903466060589" class="hover:text-ink transition-colors">0346 606 05 89</a></li>
+        <li><a href="tel:+905060988858" class="hover:text-ink transition-colors">0506 098 88 58</a></li>
+        <li><a href="mailto:info@adeldijital.net" class="hover:text-ink transition-colors">info@adeldijital.net</a></li>
+        <li>Çiçekli Cad. Şafak Apt. No:24/4, Sivas</li>
+        <li>Pzt–Cuma, 09:00–18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-border">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-muted">
+      <div>© <span id="yil"></span> ADEL DİJİTAL İletişim. Tüm hakları saklıdır.</div>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-ink transition-colors">Gizlilik Politikası</a>
+        <a href="#" class="hover:text-ink transition-colors">KVKK</a>
+        <span class="text-sky/80">Powered by AI • Built for Success</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yil').textContent = new Date().getFullYear();
+
+  // nav scrolled state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('nav-scrolled', window.scrollY > 30);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile drawer
+  const drawer = document.getElementById('drawer');
+  const panel = document.getElementById('drawerPanel');
+  const open = () => { drawer.classList.remove('hidden'); requestAnimationFrame(()=>panel.classList.remove('translate-x-full')); };
+  const close = () => { panel.classList.add('translate-x-full'); setTimeout(()=>drawer.classList.add('hidden'),300); };
+  document.getElementById('menuBtn').addEventListener('click', open);
+  document.getElementById('closeBtn').addEventListener('click', close);
+  document.getElementById('drawerBg').addEventListener('click', close);
+  document.querySelectorAll('.drawer-link').forEach(l=>l.addEventListener('click', close));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), (i%6)*70); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters
+  const fmt = (n)=> n.toString();
+  const animateCounter = (el)=>{
+    const to = +el.dataset.to, suffix = el.dataset.suffix||'';
+    const dur = 1400, t0 = performance.now();
+    const step = (t)=>{ const p = Math.min((t-t0)/dur,1); const e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(e*to)+suffix; if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ animateCounter(e.target); cio.unobserve(e.target);} });
+  }, {threshold:.6});
+  document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+
+  // form -> Web3Forms (rapor erolyilmaz9458@gmail.com adresine gider)
+  async function submitForm(e){
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('leadSubmit');
+    const msg = document.getElementById('formMsg');
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if(!data.access_key || data.access_key === 'BURAYA_WEB3FORMS_ACCESS_KEY'){
+      msg.textContent = 'Form henüz yapılandırılmadı: lütfen Web3Forms access key ekleyin.';
+      msg.className = 'text-[13.5px] mt-3 text-accent';
+      return false;
+    }
+
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Gönderiliyor...';
+    msg.classList.add('hidden');
+
+    try{
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+        body: JSON.stringify(data)
+      });
+      const out = await res.json();
+      if(res.ok && out.success){
+        msg.textContent = 'Teşekkürler! Talebiniz alındı, en kısa sürede dönüş yapacağız.';
+        msg.className = 'text-[13.5px] mt-3 text-sky';
+        form.reset();
+      } else {
+        throw new Error(out.message || 'Gönderim başarısız');
+      }
+    } catch(err){
+      msg.textContent = 'Bir hata oluştu. Lütfen tekrar deneyin veya bizi telefonla arayın.';
+      msg.className = 'text-[13.5px] mt-3 text-accent';
+    } finally {
+      msg.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+    return false;
+  }
+</script>
+</body>
+</html>
